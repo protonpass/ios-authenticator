@@ -70,7 +70,7 @@ Key lint rules: line length 120 warn / 200 error, file length 700/1200, type bod
 
 ## Architecture
 
-Clean Architecture with 7 local Swift packages under `LocalPackages/`. See [architecture overview](docs/claude/architecture-overview.md) for full dependency graph and package summary.
+Clean Architecture with 6 local Swift packages under `LocalPackages/`. See [architecture overview](docs/claude/architecture-overview.md) for full dependency graph and package summary.
 
 ```
 PresentationLayer (Views, ViewModels, Router, DI containers)
@@ -82,7 +82,6 @@ DataLayer (Repository/Service protocols and implementations, Networking, Persist
 Models (Pure value types: Entry, Code, TotpParams, etc.)
 CommonUtilities (Cross-cutting extensions)
 AuthenticatorRustCore (Rust FFI binary framework — TOTP/HOTP generation, encryption)
-Macro (Swift compiler macros via SwiftSyntax)
 ```
 
 **Dependency flow is strictly top-down.** PresentationLayer depends on DomainLayer, which depends on DataLayer, which depends on Models. CommonUtilities is available to all layers.
@@ -94,7 +93,8 @@ For detailed public API, source structure, and dependencies of each package, see
 - [DataLayer](docs/claude/packages/datalayer.md) — repositories, services, networking
 - [DomainLayer](docs/claude/packages/domainlayer.md) — use cases, business logic
 - [PresentationLayer](docs/claude/packages/presentationlayer.md) — SwiftUI views, ViewModels, DI
-- [Macro](docs/claude/packages/macro.md) — Swift compiler macros
+
+`import Macro` (Swift compiler macros) comes from the external [swift-macro](https://github.com/protonpass/swift-macro) package, not from `LocalPackages/`.
 
 ### Dependency Injection
 
@@ -106,7 +106,9 @@ Uses [Factory](https://github.com/hmlongco/Factory) with five DI containers in `
 - `ToolsContainer` — tools (TOTP generator, backup manager, haptics, etc.)
 - `ViewModelContainer` — shared view models (`entriesViewModel`)
 
-Inject dependencies with `@LazyInjected(\ServiceContainer.settingsService)`.
+Resolve with `private let settingsService = dependency(\ServiceContainer.settingsService)` by default. It resolves when the owner is created, and `@Observable` doesn't track `let` properties, so no `@ObservationIgnored` is needed.
+
+Use `@LazyInjected` only when resolving at init is wrong: it would create a resolution cycle, the dependency isn't valid yet when the owner is created, or it is expensive and only used on some code paths. In an `@Observable` class, mark it `@ObservationIgnored`. Existing `@LazyInjected` uses stay as they are unless the task is to convert them.
 
 ### Key Patterns
 
