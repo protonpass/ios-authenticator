@@ -193,9 +193,9 @@ public struct SettingsView: View {
 
     private var toolbarItemPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarLeading
+        .topBarLeading
         #else
-        return .automatic
+        .automatic
         #endif
     }
 }

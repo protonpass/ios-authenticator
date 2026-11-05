@@ -215,9 +215,9 @@ private final class AuthenticatorAppViewModel: @preconcurrency Equatable {
                 // Only ask for reviews when not in macOS because macOS doesn't respect 3 times per year limit
                 if !ProcessInfo.processInfo.isiOSAppOnMac,
                    let scene = UIApplication.shared
-                   .connectedScenes
-                   .compactMap({ $0 as? UIWindowScene })
-                   .first(where: { $0.activationState == .foregroundActive }) {
+                       .connectedScenes
+                       .compactMap({ $0 as? UIWindowScene })
+                       .first(where: { $0.activationState == .foregroundActive }) {
                     AppStore.requestReview(in: scene)
                 }
                 #endif

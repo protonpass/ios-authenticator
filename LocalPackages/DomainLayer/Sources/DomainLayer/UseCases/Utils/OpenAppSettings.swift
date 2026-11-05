@@ -35,8 +35,8 @@ public protocol OpenAppSettingsUseCase: Sendable {
     func execute()
 }
 
+@MainActor
 public extension OpenAppSettingsUseCase {
-    @MainActor
     func callAsFunction() {
         execute()
     }
@@ -50,10 +50,8 @@ public final class OpenAppSettings: OpenAppSettingsUseCase {
         #if os(iOS)
         if AppConstants.isMobile {
             iosSettings()
-        } else {
-            if let url = URL(string: "x-apple.systempreferences:") {
-                open(url: url)
-            }
+        } else if let url = URL(string: "x-apple.systempreferences:") {
+            open(url: url)
         }
         #else
         macSettings()
@@ -61,9 +59,9 @@ public final class OpenAppSettings: OpenAppSettingsUseCase {
     }
 }
 
+@MainActor
 private extension OpenAppSettings {
     #if os(macOS)
-    @MainActor
     func macSettings() {
         if let url = URL(string: "x-apple.systempreferences:") {
             open(url: url)
@@ -72,7 +70,6 @@ private extension OpenAppSettings {
     #endif
 
     #if os(iOS)
-    @MainActor
     func iosSettings() {
         if let settingsURL =
             URL(string: UIApplication.openSettingsURLString) {
@@ -81,7 +78,6 @@ private extension OpenAppSettings {
     }
     #endif
 
-    @MainActor
     func open(url: URL) {
         #if os(iOS)
         UIApplication.shared.open(url)

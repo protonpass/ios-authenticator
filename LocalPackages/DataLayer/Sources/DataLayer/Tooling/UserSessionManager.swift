@@ -681,7 +681,7 @@ private extension VerifiedData {
         get throws {
             switch self {
             case let .verified(content):
-                return content
+                content
 
             case let .unverified(_, error):
                 throw AuthError.crypto(.failedToVerifyContent(error.localizedDescription))

@@ -122,9 +122,9 @@ struct UserLoginView: View {
 
     private var toolbarTrailingItemPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarTrailing
+        .topBarTrailing
         #else
-        return .automatic
+        .automatic
         #endif
     }
 }

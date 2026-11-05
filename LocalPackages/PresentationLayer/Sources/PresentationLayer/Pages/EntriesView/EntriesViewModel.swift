@@ -31,6 +31,9 @@ import Models
 final class EntriesViewModel {
     var animatingEntry: EntryAction?
 
+    /// Entry whose codes are shown while the "hide codes" setting is on.
+    var revealedEntryId: String?
+
     var reorderingEntries: [EntryUiModel]?
 
     private(set) var entries: [EntryUiModel] = []

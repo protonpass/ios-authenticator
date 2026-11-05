@@ -21,7 +21,6 @@
 import SwiftUI
 
 extension Menu {
-    @ViewBuilder
     func adaptiveMenuStyle() -> some View {
         self
             #if os(macOS)

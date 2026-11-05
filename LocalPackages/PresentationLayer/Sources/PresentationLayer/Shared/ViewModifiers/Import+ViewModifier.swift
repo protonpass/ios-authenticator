@@ -22,9 +22,6 @@ import Combine
 import CommonUtilities
 import DataLayer
 import DomainLayer
-#if os(iOS)
-import DocScanner
-#endif
 import FactoryKit
 import Foundation
 import Macro
@@ -33,6 +30,9 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 import VisionKit
+#if os(iOS)
+import DocScanner
+#endif
 
 // swiftlint:disable file_length
 public enum ImportingContext: Sendable {

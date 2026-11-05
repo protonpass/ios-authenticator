@@ -32,13 +32,12 @@ public final class ServiceContainer: SharedContainer, AutoRegistering {
     }
 }
 
+@MainActor
 private extension ServiceContainer {
-    @MainActor
     var logger: any LoggerProtocol {
         ToolsContainer.shared.logManager()
     }
 
-    @MainActor
     var entryRepository: any EntryRepositoryProtocol {
         RepositoryContainer.shared.entryRepository()
     }

@@ -32,13 +32,15 @@ enum EntryAction: Equatable, Hashable {
     case copyNextCode(EntryUiModel)
     case edit(EntryUiModel)
     case delete(EntryUiModel)
+    case reveal(EntryUiModel)
 
     var entryUiModel: EntryUiModel {
         switch self {
         case let .copyCurrentCode(entry),
              let .copyNextCode(entry),
              let .delete(entry),
-             let .edit(entry):
+             let .edit(entry),
+             let .reveal(entry):
             entry
         }
     }
@@ -52,6 +54,18 @@ enum EntryAction: Equatable, Hashable {
             return false
         }
         return true
+    }
+}
+
+extension EntryCellConfiguration {
+    /// With codes hidden, a tap first reveals the entry instead of copying it.
+    func tapAction(_ copyAction: EntryAction) -> EntryAction {
+        hideEntryCode ? .reveal(copyAction.entryUiModel) : copyAction
+    }
+
+    func revealing(_ isRevealed: Bool) -> EntryCellConfiguration {
+        guard isRevealed else { return self }
+        return .init(hideEntryCode: false, digitStyle: digitStyle, animateCodeChange: animateCodeChange)
     }
 }
 
@@ -167,6 +181,7 @@ public struct EntriesView: View {
 
                     case .background:
                         viewModel.toggleCodeRefresh(true)
+                        viewModel.revealedEntryId = nil
 
                     default:
                         break
@@ -336,7 +351,7 @@ private extension EntriesView {
                             guard
                                 let draggingEntry,
                                 let sourceIndex = viewModel.entries
-                                .firstIndex(where: { $0.id == draggingEntry.id }),
+                                    .firstIndex(where: { $0.id == draggingEntry.id }),
                                 let destinationIndex
                             else {
                                 viewModel.reorderingEntries = nil
@@ -357,7 +372,7 @@ private extension EntriesView {
                                 status,
                                 draggingEntry != entry,
                                 let sourceIndex = viewModel.reorderingEntries?
-                                .firstIndex(where: { $0.id == draggingEntry.id })
+                                    .firstIndex(where: { $0.id == draggingEntry.id })
                             else { return }
 
                             destinationIndex = viewModel.reorderingEntries?
@@ -382,7 +397,8 @@ private extension EntriesView {
     // swiftlint:disable line_length
     func cell(for entry: EntryUiModel, reducedShadow: Bool = true) -> some View {
         EntryCell(entry: entry,
-                  configuration: viewModel.settingsService.entryCellConfiguration,
+                  configuration: viewModel.settingsService.entryCellConfiguration
+                      .revealing(viewModel.revealedEntryId == entry.orderedEntry.entry.id),
                   searchTerm: viewModel.query,
                   isHovered: hoveringEntry == entry,
                   reducedShadow: reducedShadow,
@@ -433,6 +449,9 @@ private extension EntriesView {
 
         case let .delete(entry):
             viewModel.delete(entry)
+
+        case let .reveal(entry):
+            viewModel.revealedEntryId = entry.orderedEntry.entry.id
         }
     }
 
