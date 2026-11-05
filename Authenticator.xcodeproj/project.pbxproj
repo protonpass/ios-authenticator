@@ -1893,7 +1893,7 @@
 			repositoryURL = "https://github.com/hmlongco/Factory";
 			requirement = {
 				kind = exactVersion;
-				version = 3.4.0;
+				version = 3.5.2;
 			};
 		};
 		5B5E0D532D5A332D00E7BCD4 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
@@ -1903,6 +1903,8 @@
 				kind = upToNextMajorVersion;
 				minimumVersion = 9.1.0;
 			};
+			traits = (
+			);
 		};
 		5B9AD6392E37C096000FC006 /* XCRemoteSwiftPackageReference "KeychainAccess" */ = {
 			isa = XCRemoteSwiftPackageReference;
