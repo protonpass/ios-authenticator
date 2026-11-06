@@ -31,13 +31,12 @@ public final class UseCaseContainer: SharedContainer, AutoRegistering {
     }
 }
 
+@MainActor
 private extension UseCaseContainer {
-    @MainActor
     var logger: any LoggerProtocol {
         ToolsContainer.shared.logManager()
     }
 
-    @MainActor
     var settingsService: any SettingsServicing {
         ServiceContainer.shared.settingsService()
     }

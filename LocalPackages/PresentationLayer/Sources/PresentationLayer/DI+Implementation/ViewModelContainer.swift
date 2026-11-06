@@ -29,8 +29,8 @@ public final class ViewModelContainer: SharedContainer, AutoRegistering {
     }
 }
 
+@MainActor
 extension ViewModelContainer {
-    @MainActor
     var entriesViewModel: Factory<EntriesViewModel> {
         self { @MainActor in EntriesViewModel() }
     }

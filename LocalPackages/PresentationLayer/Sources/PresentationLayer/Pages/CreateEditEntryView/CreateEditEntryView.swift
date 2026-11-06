@@ -354,25 +354,25 @@ private extension CreateEditEntryView {
 private extension CreateEditEntryView {
     var toolbarItemTrailingPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarTrailing
+        .topBarTrailing
         #else
-        return .confirmationAction
+        .confirmationAction
         #endif
     }
 
     var toolbarItemLeadingPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarLeading
+        .topBarLeading
         #else
-        return .confirmationAction
+        .confirmationAction
         #endif
     }
 
     var pickerStyle: some PickerStyle {
         #if os(iOS)
-        return .automatic
+        .automatic
         #else
-        return .segmented
+        .segmented
         #endif
     }
 
@@ -478,8 +478,8 @@ private extension CreateEditEntryView {
     CreateEditEntryView(entry: nil)
 }
 
+@available(iOS 26, macOS 26, *)
 private extension View {
-    @available(iOS 26, macOS 26, *)
     @ViewBuilder
     func adaptiveGlassProminentStyle() -> some View {
         if ProcessInfo.processInfo.isiOSAppOnMac {

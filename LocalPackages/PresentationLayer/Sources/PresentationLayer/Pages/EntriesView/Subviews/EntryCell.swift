@@ -20,6 +20,7 @@
 
 import CommonUtilities
 import Models
+import SDWebImageSwiftUI
 import SwiftUI
 
 #if canImport(UIKit)
@@ -27,8 +28,6 @@ import UIKit
 #elseif canImport(AppKit)
 import AppKit
 #endif
-
-import SDWebImageSwiftUI
 
 private struct HighlightedText: View, Equatable {
     let text: String
@@ -220,7 +219,7 @@ private extension EntryCell {
             .padding(.vertical, 12)
             .padding(.horizontal, 16)
             .simultaneousGesture(TapGesture().onEnded {
-                onAction(.copyCurrentCode(entry))
+                onAction(configuration.tapAction(.copyCurrentCode(entry)))
             })
 
             Group {
@@ -234,7 +233,7 @@ private extension EntryCell {
                 }
             }
             .simultaneousGesture(TapGesture().onEnded {
-                onAction(.copyCurrentCode(entry))
+                onAction(configuration.tapAction(.copyCurrentCode(entry)))
             })
 
             CodeView(configuration: configuration,
@@ -325,7 +324,8 @@ private struct CodeView: View, @preconcurrency Equatable {
             }
             .contentShape(.rect)
             .accessibilityAddTraits(.isButton)
-            .simultaneousGesture(TapGesture().onEnded { onAction(.copyCurrentCode(entry)) })
+            .simultaneousGesture(TapGesture()
+                .onEnded { onAction(configuration.tapAction(.copyCurrentCode(entry))) })
             .opacity(codeOpacity(isCurrentCode: true))
 
             VStack(alignment: .trailing, spacing: 0) {
@@ -341,7 +341,7 @@ private struct CodeView: View, @preconcurrency Equatable {
             }
             .opacity(codeOpacity(isCurrentCode: false))
             .accessibilityAddTraits(.isButton)
-            .simultaneousGesture(TapGesture().onEnded { onAction(.copyNextCode(entry)) })
+            .simultaneousGesture(TapGesture().onEnded { onAction(configuration.tapAction(.copyNextCode(entry))) })
         }
         .animation(.default, value: showCopyBadge)
     }

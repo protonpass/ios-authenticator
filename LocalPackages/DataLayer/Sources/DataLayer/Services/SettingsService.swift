@@ -49,6 +49,7 @@ public protocol SettingsServicing: Sendable, Observable {
     func setTheme(_ value: Theme)
     func setSearchBarMode(_ value: SearchBarDisplayMode)
     func setHideEntryCode(_ value: Bool)
+    func setTapToRevealCode(_ value: Bool)
     func setDigitStyle(_ value: DigitStyle)
     func setCodeAnimation(_ value: Bool)
     func setOnboarded(_ value: Bool)
@@ -115,7 +116,8 @@ public final class SettingsService: SettingsServicing {
         let animateCodeChange = store.bool(forKey: AppConstants.Settings.animateCode)
         entryCellConfiguration = .init(hideEntryCode: hideEntryCode,
                                        digitStyle: digitStyle,
-                                       animateCodeChange: animateCodeChange)
+                                       animateCodeChange: animateCodeChange,
+                                       tapToRevealCode: store.bool(forKey: AppConstants.Settings.tapToRevealCode))
         onboarded = store.bool(forKey: AppConstants.Settings.onboarded)
         showPassBanner = store.bool(forKey: AppConstants.Settings.showPassBanner)
         hapticFeedbackEnabled = store.bool(forKey: AppConstants.Settings.hapticFeedbackEnabled)
@@ -152,9 +154,24 @@ public extension SettingsService {
             return
         }
         store.set(value, forKey: AppConstants.Settings.displayCode)
+        // Tap to reveal is opt-in each time codes get hidden
+        let tapToRevealCode = value && entryCellConfiguration.tapToRevealCode
+        store.set(tapToRevealCode, forKey: AppConstants.Settings.tapToRevealCode)
         entryCellConfiguration = .init(hideEntryCode: value,
                                        digitStyle: entryCellConfiguration.digitStyle,
-                                       animateCodeChange: entryCellConfiguration.animateCodeChange)
+                                       animateCodeChange: entryCellConfiguration.animateCodeChange,
+                                       tapToRevealCode: tapToRevealCode)
+    }
+
+    func setTapToRevealCode(_ value: Bool) {
+        guard entryCellConfiguration.tapToRevealCode != value else {
+            return
+        }
+        store.set(value, forKey: AppConstants.Settings.tapToRevealCode)
+        entryCellConfiguration = .init(hideEntryCode: entryCellConfiguration.hideEntryCode,
+                                       digitStyle: entryCellConfiguration.digitStyle,
+                                       animateCodeChange: entryCellConfiguration.animateCodeChange,
+                                       tapToRevealCode: value)
     }
 
     func setDigitStyle(_ value: DigitStyle) {
@@ -164,7 +181,8 @@ public extension SettingsService {
         store.set(value.rawValue, forKey: AppConstants.Settings.digitStyle)
         entryCellConfiguration = .init(hideEntryCode: entryCellConfiguration.hideEntryCode,
                                        digitStyle: value,
-                                       animateCodeChange: entryCellConfiguration.animateCodeChange)
+                                       animateCodeChange: entryCellConfiguration.animateCodeChange,
+                                       tapToRevealCode: entryCellConfiguration.tapToRevealCode)
     }
 
     func setCodeAnimation(_ value: Bool) {
@@ -174,7 +192,8 @@ public extension SettingsService {
         store.set(value, forKey: AppConstants.Settings.animateCode)
         entryCellConfiguration = .init(hideEntryCode: entryCellConfiguration.hideEntryCode,
                                        digitStyle: entryCellConfiguration.digitStyle,
-                                       animateCodeChange: value)
+                                       animateCodeChange: value,
+                                       tapToRevealCode: entryCellConfiguration.tapToRevealCode)
     }
 
     func setOnboarded(_ value: Bool) {

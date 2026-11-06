@@ -24,14 +24,17 @@ public struct EntryCellConfiguration: Equatable, Hashable {
     public let hideEntryCode: Bool
     public let digitStyle: DigitStyle
     public let animateCodeChange: Bool
+    /// Only meaningful with `hideEntryCode`: first tap shows the codes, second tap copies.
+    public let tapToRevealCode: Bool
 
-    public init(hideEntryCode: Bool, digitStyle: DigitStyle, animateCodeChange: Bool) {
+    public init(hideEntryCode: Bool, digitStyle: DigitStyle, animateCodeChange: Bool, tapToRevealCode: Bool) {
         self.hideEntryCode = hideEntryCode
         self.digitStyle = digitStyle
         self.animateCodeChange = animateCodeChange
+        self.tapToRevealCode = tapToRevealCode
     }
 
     public static var `default`: Self {
-        Self(hideEntryCode: true, digitStyle: .plain, animateCodeChange: true)
+        Self(hideEntryCode: true, digitStyle: .plain, animateCodeChange: true, tapToRevealCode: false)
     }
 }

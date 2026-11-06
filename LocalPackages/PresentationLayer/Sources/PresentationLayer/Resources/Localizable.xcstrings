@@ -4947,6 +4947,16 @@
         }
       }
     },
+    "First tap shows the code, second tap copies it" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First tap shows the code, second tap copies it"
+          }
+        }
+      }
+    },
     "Focus search on launch" : {
       "localizations" : {
         "de" : {
@@ -12426,6 +12436,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kodu panoya kopyalamak için dokunun. Silmek için sola, düzenlemek için sağa kaydırın."
+          }
+        }
+      }
+    },
+    "Tap to reveal codes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to reveal codes"
           }
         }
       }

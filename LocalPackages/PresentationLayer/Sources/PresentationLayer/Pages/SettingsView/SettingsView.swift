@@ -193,9 +193,9 @@ public struct SettingsView: View {
 
     private var toolbarItemPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarLeading
+        .topBarLeading
         #else
-        return .automatic
+        .automatic
         #endif
     }
 }
@@ -238,6 +238,17 @@ private extension SettingsView {
                                              onToggle: viewModel.toggleHideCode))
                 .toggleAccessibilityLabel(#localized("Hide codes", bundle: .module),
                                           activateStatus(viewModel.shouldHideCode))
+
+            if viewModel.shouldHideCode {
+                SettingDivider()
+
+                SettingRow(title: .localized("Tap to reveal codes", .module),
+                           subtitle: .localized("First tap shows the code, second tap copies it", .module),
+                           trailingMode: .toggle(isOn: viewModel.tapToRevealCode,
+                                                 onToggle: viewModel.toggleTapToRevealCode))
+                    .toggleAccessibilityLabel(#localized("Tap to reveal codes", bundle: .module),
+                                              activateStatus(viewModel.tapToRevealCode))
+            }
 
             if #available(iOS 18, *) {
                 SettingDivider()

@@ -82,17 +82,17 @@ struct LogsView: View {
 
     private var toolbarItemPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarLeading
+        .topBarLeading
         #else
-        return .automatic
+        .automatic
         #endif
     }
 
     private var toolbarTrailingItemPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarTrailing
+        .topBarTrailing
         #else
-        return .automatic
+        .automatic
         #endif
     }
 }

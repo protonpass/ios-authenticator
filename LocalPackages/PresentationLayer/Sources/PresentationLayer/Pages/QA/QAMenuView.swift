@@ -51,9 +51,9 @@ struct QAMenuView: View {
 
     private var toolbarItemPlacement: ToolbarItemPlacement {
         #if os(iOS)
-        return .topBarLeading
+        .topBarLeading
         #else
-        return .navigation
+        .navigation
         #endif
     }
 }
