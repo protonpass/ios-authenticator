@@ -129,6 +129,10 @@ final class SettingsViewModel {
         settingsService.entryCellConfiguration.hideEntryCode
     }
 
+    var tapToRevealCode: Bool {
+        settingsService.entryCellConfiguration.tapToRevealCode
+    }
+
     var digitStyle: DigitStyle {
         settingsService.entryCellConfiguration.digitStyle
     }
@@ -285,6 +289,11 @@ extension SettingsViewModel {
 
     func toggleHideCode() {
         settingsService.setHideEntryCode(!shouldHideCode)
+        haptic()
+    }
+
+    func toggleTapToRevealCode() {
+        settingsService.setTapToRevealCode(!tapToRevealCode)
         haptic()
     }
 

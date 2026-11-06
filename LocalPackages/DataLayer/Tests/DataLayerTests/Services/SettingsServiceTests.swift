@@ -55,4 +55,39 @@ struct SettingsServiceTests {
         let secondSut = SettingsService(store: store)
         #expect(secondSut.iCloudDisablePromptDismissed == true)
     }
+
+    @Test("Tap to reveal is off when codes get hidden")
+    func tapToReveal_offByDefaultWhenHiding() {
+        let sut = SettingsService(store: makeStore())
+        sut.setHideEntryCode(true)
+        #expect(sut.entryCellConfiguration.tapToRevealCode == false)
+    }
+
+    @Test("Turning hide codes off resets tap to reveal, also in storage")
+    func tapToReveal_resetWhenHideTurnedOff() {
+        let store = makeStore()
+        let sut = SettingsService(store: store)
+        sut.setHideEntryCode(true)
+        sut.setTapToRevealCode(true)
+        #expect(sut.entryCellConfiguration.tapToRevealCode == true)
+
+        sut.setHideEntryCode(false)
+        #expect(sut.entryCellConfiguration.tapToRevealCode == false)
+
+        sut.setHideEntryCode(true)
+        #expect(sut.entryCellConfiguration.tapToRevealCode == false)
+        #expect(SettingsService(store: store).entryCellConfiguration.tapToRevealCode == false)
+    }
+
+    @Test("Tap to reveal persists and survives other cell setting changes")
+    func tapToReveal_persists() {
+        let store = makeStore()
+        let sut = SettingsService(store: store)
+        sut.setHideEntryCode(true)
+        sut.setTapToRevealCode(true)
+        sut.setDigitStyle(.boxed)
+        sut.setCodeAnimation(true)
+        #expect(sut.entryCellConfiguration.tapToRevealCode == true)
+        #expect(SettingsService(store: store).entryCellConfiguration.tapToRevealCode == true)
+    }
 }

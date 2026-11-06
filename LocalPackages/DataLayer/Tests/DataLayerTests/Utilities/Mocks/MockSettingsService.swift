@@ -49,13 +49,28 @@ final class MockSettingsService: SettingsServicing {
     func setTheme(_ value: Theme) { theme = value }
     func setSearchBarMode(_ value: SearchBarDisplayMode) { searchBarDisplayMode = value }
     func setHideEntryCode(_ value: Bool) {
-        entryCellConfiguration = .init(hideEntryCode: value, digitStyle: .boxed, animateCodeChange: false)
+        entryCellConfiguration = .init(hideEntryCode: value,
+                                       digitStyle: .boxed,
+                                       animateCodeChange: false,
+                                       tapToRevealCode: false)
+    }
+    func setTapToRevealCode(_ value: Bool) {
+        entryCellConfiguration = .init(hideEntryCode: true,
+                                       digitStyle: .boxed,
+                                       animateCodeChange: false,
+                                       tapToRevealCode: value)
     }
     func setDigitStyle(_ value: DigitStyle) {
-        entryCellConfiguration = .init(hideEntryCode: false, digitStyle: value, animateCodeChange: false)
+        entryCellConfiguration = .init(hideEntryCode: false,
+                                       digitStyle: value,
+                                       animateCodeChange: false,
+                                       tapToRevealCode: false)
     }
     func setCodeAnimation(_ value: Bool) {
-        entryCellConfiguration = .init(hideEntryCode: false, digitStyle: .boxed, animateCodeChange: value)
+        entryCellConfiguration = .init(hideEntryCode: false,
+                                       digitStyle: .boxed,
+                                       animateCodeChange: value,
+                                       tapToRevealCode: false)
     }
     func setOnboarded(_ value: Bool) { onboarded = value }
     func togglePassBanner(_ value: Bool) { showPassBanner = value }

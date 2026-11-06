@@ -58,14 +58,17 @@ enum EntryAction: Equatable, Hashable {
 }
 
 extension EntryCellConfiguration {
-    /// With codes hidden, a tap first reveals the entry instead of copying it.
+    /// With codes hidden and tap to reveal on, a tap first reveals the entry instead of copying it.
     func tapAction(_ copyAction: EntryAction) -> EntryAction {
-        hideEntryCode ? .reveal(copyAction.entryUiModel) : copyAction
+        hideEntryCode && tapToRevealCode ? .reveal(copyAction.entryUiModel) : copyAction
     }
 
     func revealing(_ isRevealed: Bool) -> EntryCellConfiguration {
         guard isRevealed else { return self }
-        return .init(hideEntryCode: false, digitStyle: digitStyle, animateCodeChange: animateCodeChange)
+        return .init(hideEntryCode: false,
+                     digitStyle: digitStyle,
+                     animateCodeChange: animateCodeChange,
+                     tapToRevealCode: tapToRevealCode)
     }
 }
 
@@ -163,6 +166,9 @@ public struct EntriesView: View {
                             attachSearchable = true
                         }
                     }
+                }
+                .onChange(of: viewModel.settingsService.entryCellConfiguration) {
+                    viewModel.revealedEntryId = nil
                 }
                 .onChange(of: scenePhase) { _, newValue in
                     switch newValue {

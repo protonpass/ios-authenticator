@@ -48,8 +48,8 @@ struct EntryCellRevealTests {
                             issuerInfo: nil)
     }()
 
-    private func config(hidden: Bool) -> EntryCellConfiguration {
-        .init(hideEntryCode: hidden, digitStyle: .plain, animateCodeChange: false)
+    private func config(hidden: Bool, tapToReveal: Bool = true) -> EntryCellConfiguration {
+        .init(hideEntryCode: hidden, digitStyle: .plain, animateCodeChange: false, tapToRevealCode: tapToReveal)
     }
 
     @Test("Hidden codes: tap reveals instead of copying")
@@ -76,5 +76,12 @@ struct EntryCellRevealTests {
     @Test("Codes not hidden: tap copies directly")
     func visibleTapCopies() {
         #expect(config(hidden: false).tapAction(.copyCurrentCode(entry)) == .copyCurrentCode(entry))
+    }
+
+    @Test("Hidden codes without tap to reveal: tap copies directly")
+    func hiddenWithoutTapToRevealCopies() {
+        let config = config(hidden: true, tapToReveal: false)
+        #expect(config.tapAction(.copyCurrentCode(entry)) == .copyCurrentCode(entry))
+        #expect(config.tapAction(.copyNextCode(entry)) == .copyNextCode(entry))
     }
 }

@@ -4947,6 +4947,9 @@
         }
       }
     },
+    "First tap shows the code, second tap copies it" : {
+
+    },
     "Focus search on launch" : {
       "localizations" : {
         "de" : {
@@ -12429,6 +12432,9 @@
           }
         }
       }
+    },
+    "Tap to reveal codes" : {
+
     },
     "Tell a friend" : {
       "localizations" : {

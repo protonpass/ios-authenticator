@@ -61,6 +61,7 @@ public enum AppConstants: Sendable {
         public static let searchBarMode = "SearchBarMode"
         public static let theme = "Theme"
         public static let displayCode = "DisplayCode"
+        public static let tapToRevealCode = "TapToRevealCode"
         public static let digitStyle = "DigitStyle"
         public static let animateCode = "AnimateCode"
         public static let onboarded = "Onboarded"
