@@ -21,18 +21,29 @@
 
 import DataLayer
 import DomainLayer
+import Foundation
 import Testing
 
 @MainActor
 struct CheckAskForReviewTests {
     let entryService: MockedEntryDataService
+    let userDefaults: UserDefaults
     let sut: any CheckAskForReviewUseCase
 
     init() {
         entryService = .init()
-        sut = CheckAskForReview(entryDataService: entryService,
-                                logger: MockLogger(),
-                                bundle: .main)
+        userDefaults = UserDefaults(suiteName: UUID().uuidString)!
+        sut = Self.makeSut(entryService: entryService, userDefaults: userDefaults, now: Date.init)
+    }
+
+    static func makeSut(entryService: MockedEntryDataService,
+                        userDefaults: UserDefaults,
+                        now: @escaping @Sendable () -> Date) -> any CheckAskForReviewUseCase {
+        CheckAskForReview(entryDataService: entryService,
+                          logger: MockLogger(),
+                          bundle: .main,
+                          userDefaults: userDefaults,
+                          now: now)
     }
 
     @Test
@@ -60,5 +71,24 @@ struct CheckAskForReviewTests {
         entryService.dataState = .loaded([.random()])
         let shouldAskForReview = await sut.execute()
         #expect(shouldAskForReview)
+    }
+
+    @Test
+    func `Ask for review at most once per week`() async {
+        entryService.dataState = .loaded([.random()])
+        let start = Date()
+        let sixDaysLater = Self.makeSut(entryService: entryService,
+                                        userDefaults: userDefaults,
+                                        now: { start.addingTimeInterval(6 * 24 * 3_600) })
+        let eightDaysLater = Self.makeSut(entryService: entryService,
+                                          userDefaults: userDefaults,
+                                          now: { start.addingTimeInterval(8 * 24 * 3_600) })
+        let first = Self.makeSut(entryService: entryService, userDefaults: userDefaults, now: { start })
+
+        #expect(await first.execute())
+        #expect(await !first.execute())
+        #expect(await !sixDaysLater.execute())
+        #expect(await eightDaysLater.execute())
+        #expect(await !eightDaysLater.execute())
     }
 }

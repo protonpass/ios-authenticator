@@ -18,6 +18,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Authenticator. If not, see https://www.gnu.org/licenses/.
 
+import CommonUtilities
 import DataLayer
 import DomainLayer
 import FactoryKit
@@ -63,7 +64,8 @@ extension UseCaseContainer {
     var checkAskForReview: Factory<any CheckAskForReviewUseCase> {
         self { CheckAskForReview(entryDataService: ServiceContainer.shared.entryDataService(),
                                  logger: ToolsContainer.shared.logManager(),
-                                 bundle: .main)
+                                 bundle: .main,
+                                 userDefaults: kSharedUserDefaults)
         }
     }
 

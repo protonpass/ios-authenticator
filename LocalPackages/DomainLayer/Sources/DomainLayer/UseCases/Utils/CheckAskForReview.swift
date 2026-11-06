@@ -37,13 +37,24 @@ public final class CheckAskForReview: CheckAskForReviewUseCase {
     private let entryDataService: any EntryDataServiceProtocol
     private let logger: any LoggerProtocol
     private let bundle: Bundle
+    private let userDefaults: UserDefaults
+    private let now: @Sendable () -> Date
+
+    private let lastAskKey = "lastAskForReviewDate"
+    /// Some iOS versions ignore Apple's 3-per-365-days limit and show the prompt every time,
+    /// so we delay with a min interval before prompting to workaround this
+    private let minInterval: TimeInterval = 7 * 24 * 60 * 60
 
     public init(entryDataService: any EntryDataServiceProtocol,
                 logger: any LoggerProtocol,
-                bundle: Bundle) {
+                bundle: Bundle,
+                userDefaults: UserDefaults,
+                now: @escaping @Sendable () -> Date = Date.init) {
         self.entryDataService = entryDataService
         self.logger = logger
         self.bundle = bundle
+        self.userDefaults = userDefaults
+        self.now = now
     }
 
     public func execute() async -> Bool {
@@ -58,9 +69,19 @@ public final class CheckAskForReview: CheckAskForReviewUseCase {
             return false
         }
 
+        let currentDate = now()
+        if let lastAsk = userDefaults.object(forKey: lastAskKey) as? Date,
+           currentDate.timeIntervalSince(lastAsk) < minInterval {
+            if bundle.isQaBuild {
+                logger.log(.debug, category: .ui, "Skipped asking for review because last ask was on \(lastAsk)")
+            }
+            return false
+        }
+
         if bundle.isQaBuild {
             logger.log(.debug, category: .ui, "Eligible for asking for review")
         }
+        userDefaults.set(currentDate, forKey: lastAskKey)
         return true
     }
 }
