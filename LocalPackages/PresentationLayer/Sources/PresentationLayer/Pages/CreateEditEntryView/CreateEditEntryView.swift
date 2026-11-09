@@ -116,7 +116,7 @@ struct CreateEditEntryView: View {
                 if viewModel.shouldDismiss {
                     dismiss()
                     Task {
-                        await requestForReview()
+                        requestForReview()
                     }
                 }
             }

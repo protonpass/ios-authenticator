@@ -61,18 +61,11 @@ extension UseCaseContainer {
     }
 
     @MainActor
-    var checkAskForReview: Factory<any CheckAskForReviewUseCase> {
-        self { CheckAskForReview(entryDataService: ServiceContainer.shared.entryDataService(),
-                                 logger: ToolsContainer.shared.logManager(),
-                                 bundle: .main,
-                                 userDefaults: kSharedUserDefaults)
-        }
-    }
-
-    @MainActor
     var requestForReview: Factory<any RequestForReviewUseCase> {
-        self { RequestForReview(reviewService: ServiceContainer.shared.reviewService(),
-                                checkAskForReview: self.checkAskForReview())
+        self { RequestForReview(entryDataService: ServiceContainer.shared.entryDataService(),
+                                logger: ToolsContainer.shared.logManager(),
+                                bundle: .main,
+                                userDefaults: kSharedUserDefaults)
         }
     }
 }

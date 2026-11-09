@@ -120,7 +120,7 @@ public struct SettingsView: View {
             .routingProvided
             .navigationTitle(Text("Settings", bundle: .module))
             .task {
-                await viewModel.setUp()
+                viewModel.setUp()
             }
             .fullScreenMainBackground()
             .sheetAlertService()
