@@ -31,13 +31,6 @@ public protocol RequestForReviewUseCase: Sendable {
     func callAsFunction()
 }
 
-// @MainActor
-// public extension RequestForReviewUseCase {
-//    func callAsFunction() {
-//        execute()
-//    }
-// }
-
 @MainActor
 public final class RequestForReview: RequestForReviewUseCase {
     private let entryDataService: any EntryDataServiceProtocol
