@@ -52,28 +52,28 @@ struct RequestForReviewTests {
 
     @Test
     func `Skip asking for review when entries are not loaded yet`() {
-        makeSut().execute()
+        makeSut()()
         #expect(prompt.presentCount == 0)
     }
 
     @Test
     func `Skip asking for review when entries failed to load`() {
         entryService.dataState = .failed(CancellationError())
-        makeSut().execute()
+        makeSut()()
         #expect(prompt.presentCount == 0)
     }
 
     @Test
     func `Skip asking for review when no entries`() {
         entryService.dataState = .loaded([])
-        makeSut().execute()
+        makeSut()()
         #expect(prompt.presentCount == 0)
     }
 
     @Test
     func `Ask for review as soon as there is one entry`() {
         entryService.dataState = .loaded([.random()])
-        makeSut().execute()
+        makeSut()()
         #expect(prompt.presentCount == 1)
     }
 
@@ -85,13 +85,13 @@ struct RequestForReviewTests {
         let sixDaysLater = makeSut(now: { start.addingTimeInterval(6 * 24 * 3_600) })
         let eightDaysLater = makeSut(now: { start.addingTimeInterval(8 * 24 * 3_600) })
 
-        first.execute()
-        first.execute()
-        sixDaysLater.execute()
+        first()
+        first()
+        sixDaysLater()
         #expect(prompt.presentCount == 1)
 
-        eightDaysLater.execute()
-        eightDaysLater.execute()
+        eightDaysLater()
+        eightDaysLater()
         #expect(prompt.presentCount == 2)
     }
 
@@ -100,10 +100,10 @@ struct RequestForReviewTests {
         entryService.dataState = .loaded([.random()])
         let sut = makeSut()
         prompt.canPresent = false
-        sut.execute()
+        sut()
 
         prompt.canPresent = true
-        sut.execute()
+        sut()
         #expect(prompt.presentCount == 2)
     }
 
@@ -111,9 +111,9 @@ struct RequestForReviewTests {
     func `Ignore a last ask date in the future`() {
         entryService.dataState = .loaded([.random()])
         let start = Date()
-        makeSut(now: { start.addingTimeInterval(60 * 24 * 3_600) }).execute()
+        makeSut(now: { start.addingTimeInterval(60 * 24 * 3_600) })()
 
-        makeSut(now: { start }).execute()
+        makeSut(now: { start })()
         #expect(prompt.presentCount == 2)
     }
 }
