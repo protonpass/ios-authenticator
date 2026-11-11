@@ -115,9 +115,7 @@ struct CreateEditEntryView: View {
             .onChange(of: viewModel.shouldDismiss) {
                 if viewModel.shouldDismiss {
                     dismiss()
-                    Task {
-                        requestForReview()
-                    }
+                    requestForReview()
                 }
             }
             .onChange(of: focusedField) { _, _ in
