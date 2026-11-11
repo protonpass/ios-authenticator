@@ -18,7 +18,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Authenticator. If not, see https://www.gnu.org/licenses/.
 
-import Combine
 import CommonUtilities
 import DataLayer
 import DomainLayer
@@ -26,7 +25,6 @@ import FactoryKit
 import Foundation
 import Models
 import PresentationLayer
-import StoreKit
 import SwiftData
 import SwiftUI
 #if canImport(UIKit)
@@ -191,15 +189,8 @@ private final class AuthenticatorAppViewModel: @preconcurrency Equatable {
     private var sentry
 
     @ObservationIgnored
-    @LazyInjected(\ServiceContainer.reviewService)
-    private var reviewService
-
-    @ObservationIgnored
     @LazyInjected(\ToolsContainer.updatingSettings)
     private(set) var updatingSettings
-
-    @ObservationIgnored
-    private var cancellables = Set<AnyCancellable>()
 
     @ObservationIgnored
     private var pendingDeepLink: URL?
@@ -207,22 +198,6 @@ private final class AuthenticatorAppViewModel: @preconcurrency Equatable {
     init() {
         sentry()
         updateAppAndRustVersion(for: .main, userDefaults: .standard)
-
-        reviewService.askForReviewEventStream
-            .receive(on: DispatchQueue.main)
-            .sink { _ in
-                #if os(iOS)
-                // Only ask for reviews when not in macOS because macOS doesn't respect 3 times per year limit
-                if !ProcessInfo.processInfo.isiOSAppOnMac,
-                   let scene = UIApplication.shared
-                       .connectedScenes
-                       .compactMap({ $0 as? UIWindowScene })
-                       .first(where: { $0.activationState == .foregroundActive }) {
-                    AppStore.requestReview(in: scene)
-                }
-                #endif
-            }
-            .store(in: &cancellables)
     }
 
     func handleDeepLink(_ url: URL) {

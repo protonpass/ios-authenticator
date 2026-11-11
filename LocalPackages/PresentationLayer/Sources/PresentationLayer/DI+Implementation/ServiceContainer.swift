@@ -43,13 +43,12 @@ private extension ServiceContainer {
     }
 }
 
+@MainActor
 public extension ServiceContainer {
-    @MainActor
     var settingsService: Factory<any SettingsServicing> {
         self { SettingsService(store: kSharedUserDefaults) }
     }
 
-    @MainActor
     var entryDataService: Factory<any EntryDataServiceProtocol> {
         self { EntryDataService(repository: self.entryRepository,
                                 importService: self.importService(),
@@ -64,14 +63,12 @@ public extension ServiceContainer {
         }
     }
 
-    @MainActor
     var encryptionService: Factory<any EncryptionServicing> {
         self { EncryptionService(keysProvider: self.keysManager(),
                                  logger: self.logger)
         }
     }
 
-    @MainActor
     var keychainService: Factory<any KeychainServicing> {
         self { KeychainService(service: AppConstants.service,
                                accessGroup: AppConstants.keychainGroup,
@@ -79,31 +76,26 @@ public extension ServiceContainer {
         }
     }
 
-    @MainActor
     var deepLinkService: Factory<any DeepLinkServicing> {
         self { DeepLinkService(service: self.entryDataService(),
                                alertService: self.alertService())
         }
     }
 
-    @MainActor
     var alertService: Factory<any AlertServiceProtocol> {
         self { AlertService() }
     }
 
-    @MainActor
     var importService: Factory<any ImportingServicing> {
         self { ImportingService(logger: self.logger) }
     }
 
-    @MainActor
     var authenticationService: Factory<any AuthenticationServicing> {
         self { AuthenticationService(keychain: self.keychainService(),
                                      logger: self.logger)
         }
     }
 
-    @MainActor
     var userSessionManager: Factory<any UserSessionTooling> {
         self {
             UserSessionManager(configuration:
@@ -116,23 +108,16 @@ public extension ServiceContainer {
         }
     }
 
-    @MainActor
     var keysManager: Factory<any KeysProvider> {
         self {
             KeysManager(keychain: self.keychainService())
         }
     }
 
-    @MainActor
     var localDataManager: Factory<any LocalDataManagerProtocol> {
         self { LocalDataManager(settingsService: self.settingsService()) }
     }
 
-    var reviewService: Factory<any ReviewServicing> {
-        self { ReviewService() }
-    }
-
-    @MainActor
     var backUpManager: Factory<any BackUpServicing> {
         self { BackUpManager(keychainService: self.keychainService(),
                              settingsService: self.settingsService(),
@@ -140,19 +125,16 @@ public extension ServiceContainer {
         }
     }
 
-    @MainActor
     var iosToWatchCommunicationManager: Factory<IOSToWatchCommunicationManager> {
         self { IOSToWatchCommunicationManager(entryDataService: self.entryDataService(),
                                               logger: self.logger)
         }
     }
 
-    @MainActor
     var cameraManager: Factory<any CameraManagerProtocol> {
         self { CameraManager() }
     }
 
-    @MainActor
     var inAppMessagingService: Factory<any InAppMessagingServicing> {
         self { InAppMessagingService(store: ToolsContainer.shared.userDefaultsPersistence()) }
     }

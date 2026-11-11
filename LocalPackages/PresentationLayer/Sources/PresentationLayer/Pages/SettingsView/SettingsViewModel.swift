@@ -192,9 +192,9 @@ final class SettingsViewModel {
 }
 
 extension SettingsViewModel {
-    func setUp() async {
+    func setUp() {
         versionString = #localized("Version %@", bundle: .module, bundle.displayedAppVersion)
-        await requestForReview()
+        requestForReview()
     }
 
     func getSyncMode() -> SyncMode {

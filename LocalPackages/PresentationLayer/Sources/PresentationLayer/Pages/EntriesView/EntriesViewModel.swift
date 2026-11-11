@@ -232,7 +232,7 @@ final class EntriesViewModel {
             }
             do {
                 try await entryDataService.reorderItem(from: offset, to: targetIndex)
-                await requestForReview()
+                requestForReview()
             } catch {
                 handle(error)
             }
