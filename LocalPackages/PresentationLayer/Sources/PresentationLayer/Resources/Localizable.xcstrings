@@ -45,10 +45,22 @@
             "value" : "%lld seconden"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld segundos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld с"
           }
         },
         "tr" : {
@@ -104,10 +116,22 @@
             "value" : "Account: %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conta: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аккаунт: %@"
           }
         },
         "tr" : {
@@ -522,6 +546,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos os seus dados serão excluídos"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все ваши данные удалены"
           }
         },
         "tr" : {
@@ -1048,6 +1078,12 @@
             "value" : "Backup criado"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия создана"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1104,6 +1140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proteção de dados do backup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Защита данных резервной копии"
           }
         },
         "tr" : {
@@ -1164,10 +1206,16 @@
             "value" : "Backup de %@"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Резервная копия от %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ üzerinden yedek"
+            "value" : "%@ üzerinden yedekle"
           }
         }
       }
@@ -1214,6 +1262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nu back-up maken"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utwórz kopię zapasową teraz"
           }
         },
         "pt-BR" : {
@@ -1284,6 +1338,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restauração de backup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановление резервной копии"
           }
         },
         "tr" : {
@@ -1394,6 +1454,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back-ups"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie zapasowe"
           }
         },
         "pt-BR" : {
@@ -2090,6 +2156,12 @@
             "value" : "Limpar pesquisa"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить поиск"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2197,7 +2269,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "code : %@"
+            "value" : "Code : %@"
           }
         },
         "it" : {
@@ -2350,6 +2422,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Confirmar senha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердите пароль"
           }
         },
         "tr" : {
@@ -2645,7 +2723,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es wurden keine Einträge gefunden, die deinen Suchkriterien „%@“ entsprechen."
+            "value" : "Keine Einträge zu deinen Suchkriterien „%@“ gefunden"
           }
         },
         "en" : {
@@ -2663,13 +2741,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se encontraron entradas que correspondan a sus criterios de búsqueda «%@»"
+            "value" : "No se encontraron entradas que correspondan a sus criterios de búsqueda \"%@\""
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune entrée ne correspond à vos critères de recherche « %@ »"
+            "value" : "Aucune entrée ne correspond à vos critères de recherche \"%@\""
           }
         },
         "it" : {
@@ -2684,16 +2762,28 @@
             "value" : "Kon geen vermeldingen vinden die overeenkomen met uw zoekcriteria \"%@\""
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono żadnych pozycji odpowiadających Twoim kryteriom wyszukiwania „%@”"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível encontrar entradas correspondentes ao critério de busca \"%@\""
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось найти записи, соответствующие вашим критериям поиска \"%@\""
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"%@\" arama ölçütünüz ile eşleşen herhangi bir kayıt bulunamadı."
+            "value" : "\"%@\" arama ölçütünüze uyan bir kayıt bulunamadı"
           }
         }
       }
@@ -2958,6 +3048,12 @@
             "value" : "Dados no iCloud"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные в iCloud"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3022,6 +3118,12 @@
             "value" : "Dados nos servidores Proton"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные на серверах Proton"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3084,6 +3186,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dados neste dispositivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные на этом устройстве"
           }
         },
         "tr" : {
@@ -3220,6 +3328,12 @@
             "value" : "Descriptografar o backup"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расшифровать резервную копию"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3321,7 +3435,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete «%@»"
+            "value" : "Eliminar «%@»"
           }
         },
         "fr" : {
@@ -3346,6 +3460,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Excluir \"%@\""
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить \"%@\""
           }
         },
         "tr" : {
@@ -3412,6 +3532,12 @@
             "value" : "Exclua todos os dados"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить все данные"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3468,6 +3594,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Excluir backup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить резервную копию"
           }
         },
         "tr" : {
@@ -3602,6 +3734,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exclusão de todos os seus dados"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление всех ваших данных"
           }
         },
         "tr" : {
@@ -3872,6 +4010,12 @@
             "value" : "Desativar o backup automático?"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить автоматическое резервное копирование?"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3930,6 +4074,12 @@
             "value" : "Desativar backup"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить резервное копирование"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3986,6 +4136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desativar sincronização do iCloud"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить синхронизацию iCloud"
           }
         },
         "tr" : {
@@ -4254,6 +4410,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Devido a problemas de confiabilidade com o iCloud da Apple, recomendamos usar o sistema de sincronização e/ou backup da Proton."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В связи с вопросами надежности iCloud от Apple мы рекомендуем использовать синхронизацию Proton и/или системное резервное копирование."
           }
         },
         "tr" : {
@@ -4880,6 +5042,12 @@
             "value" : "Exportar dados"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспорт данных"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4894,7 +5062,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Datei „%@“ überschreitet die maximal zulässige Größe."
+            "value" : "Die Datei „%@“ überschreitet die maximal zulässige Größe"
           }
         },
         "en" : {
@@ -4912,7 +5080,7 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El archivo \"%@\" excede el tamaño máximo permitido"
+            "value" : "El archivo \"%@\" excede el tamaño máximo permitido."
           }
         },
         "fr" : {
@@ -4933,10 +5101,22 @@
             "value" : "Bestand \"%@\" overschrijdt de maximaal toegestane grootte"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plik „%@” przekracza maksymalny dozwolony rozmiar"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "O arquivo \"%@\" excede o tamanho máximo permitido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл «%@» превышает максимально допустимый размер."
           }
         },
         "tr" : {
@@ -4949,10 +5129,58 @@
     },
     "First tap shows the code, second tap copies it" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim ersten Antippen wird der Code angezeigt, beim zweiten Antippen wird er kopiert"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "First tap shows the code, second tap copies it"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La primera pulsación muestra el código, la segunda lo copia"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El primer toque muestra el código, el segundo toque lo copia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le premier appui montre le code, le second appui le copie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il primo tocco mostra il codice, il secondo tocco lo copia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O primeiro toque mostra o código; o segundo o copia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первое нажатие отображает код, второе нажатие копирует его"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod, ilk dokunuşta görüntülenir, ikinci dokunuşta kopyalanır"
           }
         }
       }
@@ -5083,6 +5311,12 @@
             "value" : "Local da pasta"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расположение папки"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5139,6 +5373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Os seguintes dados serão deletados:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующие данные будут удалены:"
           }
         },
         "tr" : {
@@ -5806,6 +6046,12 @@
             "value" : "Sincronização do iCloud"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синхронизация iCloud"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5998,10 +6244,22 @@
             "value" : "Codes importeren van %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importuj kody z %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importar códigos de %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировать коды из %@"
           }
         },
         "tr" : {
@@ -6138,6 +6396,12 @@
             "value" : "Importar do Google Authenticator"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт из Google Authenticator"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6190,16 +6454,28 @@
             "value" : "Importeren van %1$@ ondersteunt het bestandsformaat %2$@ niet."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importowanie z %1$@ nie obsługuje formatu pliku %2$@."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "A importação de %1$@ não é compatível com o formato de arquivo %2$@."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт из %1$@ не поддерживает формат файла %2$@."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ üzerinden içe aktarmada %2$@ dosya biçimi desteklenmiyor."
+            "value" : "%1$@ üzerinden içe aktarımda %2$@ dosya biçimini desteklenmiyor."
           }
         }
       }
@@ -6274,7 +6550,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ungültiges Dateiformat für „%@“. Bitte stell sicher, dass deine Datei ein unterstütztes Format nutzt, und versuche es anschließend erneut."
+            "value" : "Ungültiges Dateiformat für „%@“. Bitte stelle sicher, dass deine Datei in einem unterstützten Format vorliegt, und versuche es erneut."
           }
         },
         "en" : {
@@ -6313,10 +6589,22 @@
             "value" : "Ongeldig bestandsformaat voor \"%@\". Zorg ervoor dat uw bestand een ondersteund formaat heeft en probeer het opnieuw."
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niepoprawny format pliku „%@”. Upewnij się, że plik ma obsługiwany format i spróbuj ponownie."
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formato de arquivo inválido para \"%@\". Certifique-se de que seu arquivo esteja em um formato compatível e tente novamente."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недопустимый формат файла «%@». Убедитесь, что ваш файл имеет поддерживаемый формат, и попробуйте снова."
           }
         },
         "tr" : {
@@ -6371,16 +6659,28 @@
             "value" : "Ongeldig geheim: %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niepoprawny sekret: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Segredo inválido: %@"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неверный секрет: %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parola geçersiz: %@"
+            "value" : "Gizli anahtar geçersiz: %@"
           }
         }
       }
@@ -6511,6 +6811,12 @@
             "value" : "Emissor (A-Z)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Издатель (A-Z)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6573,6 +6879,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Emissor (Z-A)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Издатель (Z-A)"
           }
         },
         "tr" : {
@@ -6697,10 +7009,22 @@
             "value" : "Laatste back-up: %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnia kopia zapasowa: %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Último backup: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя резервная копия: %@"
           }
         },
         "tr" : {
@@ -6767,6 +7091,12 @@
             "value" : "Último criado (mais recente)"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последнее создание (самое новое)"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6829,6 +7159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Último criado (mais antigo)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последнее создание (самое старое)"
           }
         },
         "tr" : {
@@ -7290,6 +7626,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manual"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ручная"
           }
         },
         "tr" : {
@@ -7768,6 +8110,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sem dados para fazer backup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет данных для резервного копирования"
           }
         },
         "tr" : {
@@ -8644,6 +8992,12 @@
             "value" : "Texto simples"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обычный текст"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8840,6 +9194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Informe a senha utilizada para criptografar este backup."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пожалуйста, введите пароль, использованный для шифрования этой резервной копии."
           }
         },
         "tr" : {
@@ -9315,7 +9675,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte „%@“ eingeben, um fortzufahren"
+            "value" : "Bitte gib „%@“ ein, um fortzufahren"
           }
         },
         "en" : {
@@ -9327,7 +9687,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escribe «%@» para continuar"
+            "value" : "Escribe \"%@\" para continuar"
           }
         },
         "es-419" : {
@@ -10024,6 +10384,12 @@
             "value" : "Restaurar"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10226,6 +10592,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar senha"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить пароль"
           }
         },
         "tr" : {
@@ -10916,6 +11288,12 @@
             "value" : "Defina uma senha para proteger o arquivo de exportação."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить пароль для защиты экспортированного файла."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11286,6 +11664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra le miniature dei siti web"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon miniatuurafbeeldingen website"
           }
         },
         "pt-BR" : {
@@ -11712,13 +12096,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Element erfolgreich importiert"
+                  "value" : "%lld Eintrag erfolgreich importiert."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Elemente erfolgreich importiert"
+                  "value" : "%lld Einträge erfolgreich importiert."
                 }
               }
             }
@@ -11832,6 +12216,36 @@
             }
           }
         },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pomyślnie zaimportowano %lld elementy"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pomyślnie zaimportowano %lld elementów"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pomyślnie zaimportowano %lld element"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pomyślnie zaimportowano %lld elementu"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -11845,6 +12259,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld itens importados com sucesso"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Успешно импортировано %lld элемента"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Успешно импортировано %lld элементов"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Успешно импортирован %lld элемент"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Успешно импортировано %lld элементов"
                 }
               }
             }
@@ -12442,10 +12886,52 @@
     },
     "Tap to reveal codes" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antippen, um Codes anzuzeigen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap to reveal codes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulsa para mostrar códigos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulse para mostrar los códigos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appuyer pour révéler les codes."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca per rivelare i codici"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para revelar códigos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodları görüntülemek için dokunun"
           }
         }
       }
@@ -13271,7 +13757,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leider unterstützt %1$@ derzeit keinen Datenexport aus seiner App. Wende dich bitte an %2$@, um diese Funktion einzufordern.\n\nBitte importiere deine Daten vorerst manuell."
+            "value" : "Leider unterstützt %1$@ derzeit den Export von Daten aus ihrer App nicht. Bitte kontaktiere %2$@, um diese Funktion anzufordern. \n\nBitte importiere deine Daten vorerst manuell."
           }
         },
         "en" : {
@@ -13295,7 +13781,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Malheureusement, %1$@ ne prend actuellement pas en charge l'exportation de données depuis son application. Contactez %2$@ pour demander cette fonctionnalité. \n\nVeuillez importer vos données manuellement pour le moment."
+            "value" : "Malheureusement, %1$@ ne prend actuellement pas en charge l'exportation de données depuis son application. Contactez %2$@ pour demander cette fonctionnalité.\n\nVeuillez importer vos données manuellement pour le moment."
           }
         },
         "it" : {
@@ -13307,7 +13793,13 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Helaas ondersteunt %1$@ momenteel het exporteren van gegevens uit hun app niet. Neem eventueel contact op met %2$@ om deze functie aan te vragen.\n\nImporteer uw gegevens voor nu handmatig."
+            "value" : "Helaas ondersteunt %1$@ momenteel het exporteren van gegevens uit hun app niet. Overweeg contact op te nemen met %2$@ om deze functie aan te vragen.\n\nImporteer uw gegevens voor nu handmatig."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niestety, %1$@ obecnie nie obsługuje eksportu danych ze swojej aplikacji. Rozważ skontaktowanie się z %2$@, aby poprosić o tę funkcję. \n\nNa razie zaimportuj swoje dane ręcznie."
           }
         },
         "pt-BR" : {
@@ -13316,10 +13808,16 @@
             "value" : "No momento, %1$@ não é compatível com a exportação de dados do aplicativo. Entre em contato com %2$@ para solicitar este recurso. \n\nImporte seus dados manualmente por enquanto."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К сожалению, %1$@ в настоящее время не поддерживает экспорт данных из своего приложения. Рассмотрите возможность связаться с %2$@, чтобы запросить эту функцию. \n\nПока импортируйте данные вручную."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ne yazık ki %1$@ uygulaması şu anda dışa veri aktarmayı desteklemiyor. Bu özelliği istemek için %2$@ ile görüşmeyi değerlendirebilirsiniz.\n\nLütfen verilerinizi şimdilik el ile aktarın."
+            "value" : "Ne yazık ki, %1$@ şu anda uygulamalarından verileri dışa aktarmayı desteklemiyor. Bu özelliği istemek için lütfen %2$@ ile görüşmeyi düşünebilirsiniz.\n\nŞimdilik verilerinizi el ile içe aktarın."
           }
         }
       }
@@ -13578,16 +14076,28 @@
             "value" : "Versie %@"
           }
         },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wersja %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versão %@"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия %@"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sürüm %@"
+            "value" : "%@ sürümü"
           }
         }
       }
