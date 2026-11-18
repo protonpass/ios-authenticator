@@ -34,6 +34,9 @@ final class EntriesViewModel {
     /// Entry whose codes are shown while the "hide codes" setting is on.
     var revealedEntryId: String?
 
+    /// Entry the user just added: the list scrolls to it and highlights it for a moment.
+    private(set) var highlightedEntryId: String?
+
     var reorderingEntries: [EntryUiModel]?
 
     private(set) var entries: [EntryUiModel] = []
@@ -80,6 +83,12 @@ final class EntriesViewModel {
 
     @ObservationIgnored
     private var badgeTask: Task<Void, Never>?
+
+    @ObservationIgnored
+    private var highlightTask: Task<Void, Never>?
+
+    @ObservationIgnored
+    private var lastHighlightedEntryId: String?
 
     @ObservationIgnored
     private var searchResults: [EntryUiModel]?
@@ -478,6 +487,26 @@ private extension EntriesViewModel {
 
         if let reorderingEntries, !reorderingEntries.hasSameMembers(as: entries) {
             self.reorderingEntries = nil
+        }
+
+        highlightNewEntryIfNeeded()
+    }
+
+    /// Waits until the new entry is in `entries`, so the list has its row before scrolling to it.
+    func highlightNewEntryIfNeeded() {
+        guard let id = entryDataService.lastInsertedEntryId,
+              id != lastHighlightedEntryId,
+              entries.contains(where: { $0.id == id }) else {
+            return
+        }
+        lastHighlightedEntryId = id
+        highlightedEntryId = id
+        highlightTask?.cancel()
+        highlightTask = Task { [weak self] in
+            guard let self else { return }
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            highlightedEntryId = nil
         }
     }
 

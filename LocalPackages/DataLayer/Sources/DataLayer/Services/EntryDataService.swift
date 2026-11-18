@@ -34,6 +34,8 @@ import ProtonCoreServices
 public protocol EntryDataServiceProtocol: Sendable, Observable {
     var dataState: DataState<[EntryUiModel]> { get }
     var hasNonDecryptableEntries: Bool { get }
+    /// Last entry added on its own (manual, scan, deep link), not through import or sync.
+    var lastInsertedEntryId: String? { get }
 
     func getEntry(from uri: String) async throws -> Entry
     func insertAndRefreshEntry(from uri: String) async throws
@@ -94,6 +96,7 @@ public final class EntryDataService: EntryDataServiceProtocol {
 
     public private(set) var dataState: DataState<[EntryUiModel]> = .loading
     public private(set) var hasNonDecryptableEntries = false
+    public private(set) var lastInsertedEntryId: String?
     private let repository: any EntryRepositoryProtocol
     private let importService: any ImportingServicing
 
@@ -567,6 +570,7 @@ private extension EntryDataService {
 
         data.append(entryUI)
 
+        lastInsertedEntryId = entryUI.id
         updateData(data)
         backUpEntries()
         log(.debug, "Saved entry \(entryUI.id)")

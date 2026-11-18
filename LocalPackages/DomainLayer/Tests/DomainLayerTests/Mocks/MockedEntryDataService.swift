@@ -25,6 +25,7 @@ import Foundation
 
 final class MockedEntryDataService: EntryDataServiceProtocol {
     var hasNonDecryptableEntries: Bool = false
+    var lastInsertedEntryId: String?
     
     init() {}
 

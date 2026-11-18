@@ -117,7 +117,7 @@ Use `@LazyInjected` only when resolving at init is wrong: it would create a reso
 - **Swift 6 concurrency**: `@MainActor`, `Sendable`, `async/await` throughout; `@preconcurrency` where bridging is needed
 - **SwiftData** for local persistence, **Keychain** for secrets
 - **Proton API** for remote sync (entries, keys, encryption)
-- **Swift Testing** for tests (`@Test`, `#expect`)
+- **Swift Testing** for tests (`@Test`, `#expect`). Name new tests with a raw identifier and a bare `@Test`: ``@Test func `Inserting an entry sets lastInsertedEntryId to its id`()``, not `@Test("...") func camelCaseName()`
 
 ## App Targets & Extensions
 

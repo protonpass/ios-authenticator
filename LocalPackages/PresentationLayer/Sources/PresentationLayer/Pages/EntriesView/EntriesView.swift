@@ -257,15 +257,29 @@ public struct EntriesView: View {
 // MARK: - Helpers
 
 private extension EntriesView {
-    @ViewBuilder
     var mainContainer: some View {
-        if horizontalSizeClass == .compact {
-            list
-        } else {
-            GeometryReader { proxy in
-                grid(width: proxy.size.width)
+        ScrollViewReader { scrollProxy in
+            Group {
+                if horizontalSizeClass == .compact {
+                    list
+                } else {
+                    GeometryReader { proxy in
+                        grid(width: proxy.size.width)
+                    }
+                }
+            }
+            .onChange(of: scrollTargetId) { _, id in
+                guard let id else { return }
+                withAnimation {
+                    scrollProxy.scrollTo(id, anchor: .center)
+                }
             }
         }
+    }
+
+    /// Nil while the creation sheet covers the list, so the scroll happens once it is visible.
+    var scrollTargetId: String? {
+        router.noSheetDisplayed ? viewModel.highlightedEntryId : nil
     }
 
     var nativeSearchable: Bool {
@@ -412,6 +426,14 @@ private extension EntriesView {
                   onAction: handle(_:),
                   animatingEntryAction: $viewModel.animatingEntry)
             .equatable()
+            .overlay {
+                if viewModel.highlightedEntryId == entry.id {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(Color.purpleInteraction, lineWidth: 2)
+                        .allowsHitTesting(false)
+                }
+            }
+            .animation(.default, value: viewModel.highlightedEntryId)
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
             .accessibility(addTraits: .isButton)
