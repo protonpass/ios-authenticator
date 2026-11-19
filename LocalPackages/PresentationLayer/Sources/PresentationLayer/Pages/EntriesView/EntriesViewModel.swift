@@ -492,14 +492,16 @@ private extension EntriesViewModel {
         highlightNewEntryIfNeeded()
     }
 
-    /// Waits until the new entry is in `entries`, so the list has its row before scrolling to it.
+    /// Waits until the new entry is saved, then highlights it only if the current search shows it,
+    /// so clearing the search later doesn't jump to an old entry.
     func highlightNewEntryIfNeeded() {
         guard let id = entryDataService.lastInsertedEntryId,
               id != lastHighlightedEntryId,
-              entries.contains(where: { $0.id == id }) else {
+              entryDataService.dataState.data?.contains(where: { $0.id == id }) == true else {
             return
         }
         lastHighlightedEntryId = id
+        guard entries.contains(where: { $0.id == id }) else { return }
         highlightedEntryId = id
         highlightTask?.cancel()
         highlightTask = Task { [weak self] in
