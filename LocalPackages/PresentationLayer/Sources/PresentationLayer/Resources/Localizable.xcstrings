@@ -822,6 +822,12 @@
             "value" : "Tem certeza de que deseja excluir o backup \"%@\"? Essa ação não pode ser revertida."
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы уверены, что хотите удалить резервную копию \"%@\"? Это действие нельзя отменить."
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -878,6 +884,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Você tem certeza de que deseja restaurar o backup chamado %@?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы уверены, что хотите восстановить резервную копию с названием %@?"
           }
         },
         "tr" : {
@@ -1402,6 +1414,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CONFIGURAÇÕES DE BACKUP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "НАСТРОЙКИ РЕЗЕРВНОЙ КОПИИ"
           }
         },
         "tr" : {
@@ -12806,6 +12824,12 @@
             "value" : "Tirar uma foto"
           }
         },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сделать фото"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12901,7 +12925,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pulsa para mostrar códigos"
+            "value" : "Pulsa para mostrar los códigos"
           }
         },
         "es-419" : {
