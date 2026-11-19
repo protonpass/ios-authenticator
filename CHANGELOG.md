@@ -1,5 +1,6 @@
-# Version 1.4.6
-Hidden tokens can now be revealed with a single tap or copied with a double tap
+# Version 1.5.0
+- Hidden tokens can now be revealed with a single tap or copied with a double tap
+- Newly created entries are now automatically highlighted and scrolled into view
 
 # Version 1.4.5
 - Added the ability to disable website thumbnails (favicons)
