@@ -813,7 +813,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weet u zeker dat u de back-up \"%@\" wilt verwijderen? Dit kan niet ongedaan worden gemaakt."
+            "value" : "Weet u zeker dat u de back-up “%@” wilt verwijderen? Dit kan niet ongedaan worden gemaakt."
           }
         },
         "pt-BR" : {
@@ -3471,7 +3471,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verwijder \"%@\""
+            "value" : "“%@” verwijderen"
           }
         },
         "pt-BR" : {
@@ -5181,6 +5181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il primo tocco mostra il codice, il secondo tocco lo copia"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eerste tik toont de code, tweede tik kopieert deze."
           }
         },
         "pt-BR" : {
@@ -11675,7 +11681,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher les miniatures des sites web"
+            "value" : "Afficher les miniatures de sites web"
           }
         },
         "it" : {
@@ -11687,7 +11693,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toon miniatuurafbeeldingen website"
+            "value" : "Miniaturen van websites tonen"
           }
         },
         "pt-BR" : {
@@ -12937,13 +12943,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appuyer pour révéler les codes."
+            "value" : "Appuyer pour révéler les codes"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tocca per rivelare i codici"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tik om de codes te tonen."
           }
         },
         "pt-BR" : {
@@ -14237,7 +14249,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "U staat op het punt \"%@\" te verwijderen. Deze actie is onomkeerbaar."
+            "value" : "U staat op het punt “%@” te verwijderen. Deze actie is onomkeerbaar."
           }
         },
         "pt-BR" : {
